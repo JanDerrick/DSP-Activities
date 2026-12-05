@@ -1,0 +1,112 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Check my setup (GPU, packages)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_local.py",
+      "args": ["--info"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "2. Train: quick test (a few minutes)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_local.py",
+      "args": ["--quick"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "3. Train: real training (Roboflow download)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_local.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "3b. Train: use a dataset I already downloaded",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/train_local.py",
+      "args": ["--data", "${input:dataYaml}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4. Live: built-in laptop camera",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/live_detect.py",
+      "args": [],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4b. Live: list my cameras",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/live_detect.py",
+      "args": ["--list-cameras"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4c. Live: another camera number (USB webcam, DroidCam...)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/live_detect.py",
+      "args": ["--source", "${input:cameraNumber}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4d. Live: phone or IP camera address",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/live_detect.py",
+      "args": ["--source", "${input:streamUrl}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "4e. Live: video file (safest way to test)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/live_detect.py",
+      "args": ["--source", "${input:videoFile}"],
+      "console": "integratedTerminal",
+      "cwd": "${workspaceFolder}"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dataYaml",
+      "type": "promptString",
+      "description": "Path to the dataset's data.yaml (or to its folder)",
+      "default": "datasets/my-dataset/data.yaml"
+    },
+    {
+      "id": "cameraNumber",
+      "type": "promptString",
+      "description": "Camera number (run '4b. Live: list my cameras' to see them)",
+      "default": "1"
+    },
+    {
+      "id": "streamUrl",
+      "type": "promptString",
+      "description": "Stream address, for example http://192.168.1.50:8080/video",
+      "default": "http://192.168.1.50:8080/video"
+    },
+    {
+      "id": "videoFile",
+      "type": "promptString",
+      "description": "Path to a video file",
+      "default": "clip.mp4"
+    }
+  ]
+}

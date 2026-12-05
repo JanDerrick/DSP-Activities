@@ -1,0 +1,6 @@
+# Install with:  pip install -r requirements.txt
+# NVIDIA GPU? Install the CUDA build of PyTorch FIRST (see README.md, step 1.6).
+ultralytics>=8.3.0
+opencv-python
+numpy
+roboflow
